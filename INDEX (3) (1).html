@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Shabnam Ladies Tailor – Karanjade, Panvel</title>
+<meta name="description" content="Premium ladies tailoring in Karanjade, Panvel. Perfect fitting. Open 10AM–10PM daily.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-pale: #F5EDD6;
+  --gold-dark: #8B6914;
+  --black: #0E0E0E;
+  --dark: #1A1A1A;
+  --charcoal: #3D3D3D;
+  --gray-mid: #777;
+  --gray-light: #B5B5B5;
+  --cream: #FAF7F2;
+  --white: #FFFFFF;
+  --fd: 'Cormorant Garamond', Georgia, serif;
+  --fb: 'Nunito', sans-serif;
+  --nav-h: 64px;
+  --r: 10px;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--fb);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--dark);
+  background: var(--cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══ NAVBAR ══ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--black);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px;
+  z-index: 9999;
+  border-bottom: 1px solid rgba(201,168,76,0.25);
+}
+.nav-logo { display: flex; flex-direction: column; text-decoration: none; gap: 1px; }
+.nav-logo-name { font-family: var(--fd); font-size: 22px; font-weight: 600; color: var(--gold); letter-spacing: 0.03em; line-height: 1; }
+.nav-logo-sub { font-size: 9px; font-weight: 400; color: var(--gray-light); letter-spacing: 0.2em; text-transform: uppercase; }
+
+.ham-btn {
+  background: none; border: none; cursor: pointer;
+  width: 44px; height: 44px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  -webkit-tap-highlight-color: transparent;
+}
+.ham-btn span { display: block; width: 26px; height: 2px; background: var(--gold); border-radius: 2px; transition: all 0.3s ease; }
+.ham-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.ham-btn.open span:nth-child(2) { opacity: 0; }
+.ham-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav-overlay {
+  position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0;
+  background: rgba(14,14,14,0.98);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  transform: translateX(110%);
+  transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+  z-index: 9998;
+}
+.nav-overlay.open { transform: translateX(0); }
+.nav-overlay a { font-family: var(--fd); font-size: 36px; font-weight: 500; color: var(--white); text-decoration: none; padding: 10px 30px; letter-spacing: 0.05em; transition: color 0.2s; -webkit-tap-highlight-color: transparent; }
+.nav-overlay a:active { color: var(--gold); }
+.nav-overlay .nav-wa-link { margin-top: 20px; font-family: var(--fb); font-size: 16px; font-weight: 700; background: var(--gold); color: var(--black); padding: 14px 32px; border-radius: var(--r); letter-spacing: 0.06em; text-transform: uppercase; }
+
+@media (min-width: 800px) {
+  .ham-btn { display: none; }
+  .nav-overlay { position: static; transform: none; flex-direction: row; background: none; gap: 0; justify-content: flex-end; bottom: auto; }
+  .nav-overlay a { font-family: var(--fb); font-size: 12px; font-weight: 600; color: var(--gray-light); letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 14px; }
+  .nav-overlay a:hover { color: var(--gold); }
+  .nav-overlay .nav-wa-link { margin-top: 0; font-size: 11px; padding: 8px 16px; border-radius: 6px; }
+  .nav-logo-name { font-size: 26px; }
+}
+
+/* ══ HERO ══ */
+#home {
+  min-height: 100svh;
+  padding-top: var(--nav-h);
+  background: var(--black);
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(45deg, rgba(201,168,76,0.035) 0, rgba(201,168,76,0.035) 1px, transparent 0, transparent 50%);
+  background-size: 30px 30px;
+}
+.hero-body {
+  position: relative; z-index: 2; flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 40px 24px 30px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+}
+.hero-badge::before, .hero-badge::after { content: ''; display: block; width: 36px; height: 1px; background: var(--gold); opacity: 0.55; }
+.hero-title { font-family: var(--fd); font-size: 58px; font-weight: 700; color: var(--white); line-height: 1.0; letter-spacing: 0.01em; margin-bottom: 6px; }
+.hero-title-gold { display: block; color: var(--gold); font-style: italic; font-size: 54px; }
+.hero-marathi { font-family: var(--fd); font-size: 18px; font-style: italic; font-weight: 500; color: var(--gray-light); margin-bottom: 16px; line-height: 1.4; }
+.hero-line { width: 56px; height: 1px; background: var(--gold); opacity: 0.5; margin: 0 auto 18px; }
+.hero-info { font-size: 15px; font-weight: 400; color: var(--gray-light); line-height: 1.65; margin-bottom: 32px; max-width: 300px; }
+.hero-btns { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: 100%; max-width: 320px; }
+
+.btn-book {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  height: 58px; background: var(--gold); color: var(--black);
+  font-family: var(--fb); font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; border-radius: var(--r); border: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background 0.2s, transform 0.12s;
+}
+.btn-book:active { transform: scale(0.97); background: var(--gold-light); }
+.btn-book svg { width: 22px; height: 22px; fill: currentColor; flex-shrink: 0; }
+
+.btn-view {
+  display: flex; align-items: center; justify-content: center;
+  height: 56px; background: transparent; color: var(--white);
+  font-family: var(--fb); font-size: 15px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+  text-decoration: none; border-radius: var(--r); border: 1.5px solid rgba(201,168,76,0.4);
+  -webkit-tap-highlight-color: transparent; transition: border-color 0.2s, color 0.2s;
+}
+.btn-view:active { border-color: var(--gold); color: var(--gold); }
+
+@media (min-width: 500px) {
+  .hero-btns { flex-direction: row; }
+  .btn-book, .btn-view { flex: 1; }
+  .hero-title { font-size: 80px; }
+  .hero-title-gold { font-size: 74px; }
+}
+
+.hero-stats { display: flex; border-top: 1px solid rgba(201,168,76,0.15); }
+.hero-stat { flex: 1; text-align: center; padding: 18px 8px; border-right: 1px solid rgba(201,168,76,0.1); }
+.hero-stat:last-child { border-right: none; }
+.hero-stat-n { display: block; font-family: var(--fd); font-size: 28px; font-weight: 700; color: var(--gold); line-height: 1; }
+.hero-stat-l { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-light); }
+
+/* ══ SHARED ══ */
+section { padding: 56px 20px; }
+.sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.sec-label::after { content: ''; display: block; height: 1px; width: 28px; background: var(--gold); opacity: 0.5; }
+.sec-title { font-family: var(--fd); font-size: 40px; font-weight: 700; color: var(--dark); line-height: 1.1; margin-bottom: 14px; }
+.sec-title em { color: var(--gold); font-style: italic; }
+.sec-body { font-size: 16px; color: var(--charcoal); line-height: 1.75; max-width: 580px; }
+.wrap { max-width: 900px; margin: 0 auto; }
+
+/* ══ ABOUT ══ */
+#about { background: var(--white); }
+.about-master { margin-top: 28px; background: var(--black); border-radius: 12px; padding: 28px 24px; position: relative; overflow: hidden; }
+.about-master::after { content: ''; position: absolute; top: 0; right: 0; width: 70px; height: 70px; border-left: 1px solid rgba(201,168,76,0.28); border-bottom: 1px solid rgba(201,168,76,0.28); border-radius: 0 0 0 12px; }
+.master-label { font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.master-name { font-family: var(--fd); font-size: 36px; font-weight: 600; font-style: italic; color: var(--white); line-height: 1; margin-bottom: 12px; }
+.master-bio { font-size: 15px; color: var(--gray-light); line-height: 1.7; }
+.marathi-block { margin-top: 20px; padding: 16px 18px; background: var(--gold-pale); border-left: 3px solid var(--gold); border-radius: 0 var(--r) var(--r) 0; }
+.marathi-block p { font-family: var(--fd); font-size: 17px; font-style: italic; color: var(--gold-dark); line-height: 1.55; }
+.marathi-block span { display: block; margin-top: 4px; font-family: var(--fb); font-style: normal; font-size: 12px; color: var(--charcoal); }
+.feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.feat { background: var(--cream); border: 1px solid rgba(201,168,76,0.2); border-radius: var(--r); padding: 18px 14px; }
+.feat-icon { width: 36px; height: 36px; background: var(--gold-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.feat-icon svg { width: 17px; height: 17px; fill: var(--gold-dark); }
+.feat-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+.feat-desc { font-size: 13px; color: var(--gray-mid); line-height: 1.45; }
+
+/* ══ SERVICES ══ */
+#services { background: var(--cream); }
+.svc-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+@media (min-width: 480px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 800px) { .svc-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.svc-card { background: var(--white); border: 1px solid rgba(0,0,0,0.07); border-radius: 12px; padding: 22px 18px; position: relative; overflow: hidden; transition: border-color 0.25s, transform 0.2s; }
+.svc-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+.svc-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-2px); }
+.svc-card:hover::after { transform: scaleX(1); }
+.svc-num { font-family: var(--fd); font-size: 36px; font-weight: 700; color: rgba(201,168,76,0.2); line-height: 1; margin-bottom: 6px; }
+.svc-name { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+.svc-desc { font-size: 14px; color: var(--gray-mid); line-height: 1.5; }
+.svc-banner { margin-top: 24px; background: var(--black); border-radius: 12px; padding: 28px 22px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.svc-banner-text { font-family: var(--fd); font-size: 24px; font-weight: 600; font-style: italic; color: var(--white); line-height: 1.3; }
+.svc-banner-text span { color: var(--gold); }
+@media (min-width: 600px) { .svc-banner { flex-direction: row; align-items: center; justify-content: space-between; } .svc-banner .btn-book { flex-shrink: 0; width: auto; padding: 0 28px; } }
+
+/* ══ BOOKING ══ */
+#booking { background: var(--black); padding: 56px 20px; }
+.booking-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+#booking .sec-label { justify-content: center; }
+#booking .sec-label::before { content: ''; display: block; height: 1px; width: 28px; background: var(--gold); opacity: 0.5; }
+#booking .sec-label::after { display: none; }
+#booking .sec-title { color: var(--white); }
+#booking .sec-body { color: var(--gray-light); margin: 0 auto 32px; }
+.steps { display: flex; flex-direction: column; gap: 0; text-align: left; margin-bottom: 36px; }
+.step { display: flex; gap: 18px; padding: 18px 0; border-bottom: 1px solid rgba(201,168,76,0.1); }
+.step:last-child { border-bottom: none; }
+.step-n { font-family: var(--fd); font-size: 28px; font-weight: 700; color: var(--gold); min-width: 36px; line-height: 1.1; flex-shrink: 0; }
+.step-info strong { display: block; font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+.step-info p { font-size: 14px; color: var(--gray-light); line-height: 1.5; }
+.btn-wa { display: flex; align-items: center; justify-content: center; gap: 12px; height: 62px; background: #25D366; color: var(--white); font-family: var(--fb); font-size: 17px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; border-radius: var(--r); width: 100%; max-width: 380px; margin: 0 auto; -webkit-tap-highlight-color: transparent; transition: background 0.2s, transform 0.12s; }
+.btn-wa:active { transform: scale(0.97); background: #1dbd5b; }
+.btn-wa svg { width: 26px; height: 26px; fill: currentColor; flex-shrink: 0; }
+.booking-note { margin-top: 16px; font-size: 13px; color: var(--gray-mid); letter-spacing: 0.03em; }
+@media (min-width: 800px) { .steps { flex-direction: row; } .step { flex-direction: column; gap: 8px; flex: 1; border-bottom: none; border-right: 1px solid rgba(201,168,76,0.1); padding: 0 24px; } .step:last-child { border-right: none; } }
+
+/* ══ CONTACT ══ */
+#contact { background: var(--white); }
+.contact-cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+@media (min-width: 480px) { .contact-cards { grid-template-columns: 1fr 1fr; } }
+.cc { background: var(--cream); border: 1px solid rgba(201,168,76,0.2); border-radius: 12px; padding: 20px 18px; }
+.cc-label { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 6px; }
+.cc-val { font-family: var(--fd); font-size: 20px; font-weight: 600; color: var(--dark); line-height: 1.3; margin-bottom: 4px; }
+.cc-sub { font-size: 13px; color: var(--gray-mid); line-height: 1.4; }
+.map-btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; width: 100%; height: 54px; background: transparent; border: 1.5px solid var(--gold); border-radius: var(--r); color: var(--gold-dark); font-family: var(--fb); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background 0.2s; }
+.map-btn:active { background: var(--gold-pale); }
+.map-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* ══ TAGLINES ══ */
+#taglines { background: var(--black); padding: 56px 20px; }
+#taglines .sec-title { color: var(--white); }
+.tlist { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+.titem { padding: 16px 18px; background: rgba(201,168,76,0.06); border-left: 3px solid var(--gold); border-radius: 0 var(--r) var(--r) 0; font-family: var(--fd); font-size: 20px; font-style: italic; font-weight: 500; color: var(--gold-light); line-height: 1.35; }
+.titem span { display: block; font-family: var(--fb); font-style: normal; font-size: 12px; color: var(--gray-light); margin-top: 4px; letter-spacing: 0.03em; }
+
+/* ══ MARKETING ══ */
+#marketing { background: var(--cream); }
+.mkt-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+@media (min-width: 550px) { .mkt-grid { grid-template-columns: 1fr 1fr; } }
+.mkt-card { background: var(--white); border: 1px solid rgba(0,0,0,0.07); border-radius: 12px; padding: 20px 18px; }
+.mkt-head { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(201,168,76,0.2); }
+.mkt-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.mkt-card ul li { font-size: 14px; color: var(--charcoal); line-height: 1.5; padding-left: 18px; position: relative; }
+.mkt-card ul li::before { content: '▸'; position: absolute; left: 0; color: var(--gold); font-size: 11px; top: 3px; }
+
+/* ══ FOOTER ══ */
+footer { background: var(--black); padding: 40px 20px 32px; text-align: center; border-top: 1px solid rgba(201,168,76,0.18); }
+.foot-name { font-family: var(--fd); font-size: 28px; font-weight: 600; color: var(--gold); letter-spacing: 0.04em; margin-bottom: 4px; }
+.foot-sub { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 24px; }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-bottom: 20px; }
+.foot-links a { font-size: 13px; color: var(--gray-light); text-decoration: none; letter-spacing: 0.08em; padding: 4px 0; transition: color 0.2s; }
+.foot-links a:hover { color: var(--gold); }
+.foot-copy { font-size: 12px; color: var(--gray-mid); line-height: 1.6; }
+
+/* ══ FLOATING WHATSAPP (mobile only) ══ */
+.float-wa { position: fixed; bottom: 20px; right: 20px; z-index: 8888; display: flex; align-items: center; gap: 10px; background: #25D366; color: var(--white); font-family: var(--fb); font-size: 14px; font-weight: 700; text-decoration: none; padding: 14px 20px; border-radius: 50px; -webkit-tap-highlight-color: transparent; transition: transform 0.15s; }
+.float-wa:active { transform: scale(0.95); }
+.float-wa svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 800px) { .float-wa { display: none; } }
+
+/* ══ DESKTOP ══ */
+@media (min-width: 800px) {
+  section { padding: 80px 40px; }
+  .sec-title { font-size: 52px; }
+  .hero-body { padding: 60px 40px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating WA button — always on mobile -->
+<a class="float-wa" href="https://wa.me/917045988411?text=Namaskar!%20Mala%20Shabnam%20Ladies%20Tailor%20madhe%20appointment%20ghyaychi%20aahe." target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Book Now
+</a>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#home">
+    <span class="nav-logo-name">Shabnam</span>
+    <span class="nav-logo-sub">Ladies Tailor · Est. 2016</span>
+  </a>
+  <button class="ham-btn" id="hamBtn" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-overlay" id="navOverlay">
+    <a href="#home" class="nav-lnk">Home</a>
+    <a href="#about" class="nav-lnk">About</a>
+    <a href="#services" class="nav-lnk">Services</a>
+    <a href="#booking" class="nav-lnk">Book</a>
+    <a href="#contact" class="nav-lnk">Contact</a>
+    <a href="https://wa.me/917045988411?text=Namaskar!%20Mala%20Shabnam%20Ladies%20Tailor%20madhe%20appointment%20ghyaychi%20aahe." class="nav-lnk nav-wa-link" target="_blank">WhatsApp Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-body">
+    <div class="hero-badge">Est. 2016 · Panvel</div>
+    <h1 class="hero-title">
+      Shabnam
+      <span class="hero-title-gold">Ladies Tailor</span>
+    </h1>
+    <p class="hero-marathi">आपल्या स्वप्नातील पोशाख, आमच्या कुशल हातांनी</p>
+    <div class="hero-line"></div>
+    <p class="hero-info">Perfect fitting · Latest designs · Affordable rates<br>Karanjade, Panvel — Open 10 AM to 10 PM daily</p>
+    <div class="hero-btns">
+      <a class="btn-book" href="https://wa.me/917045988411?text=Namaskar!%20Mala%20Shabnam%20Ladies%20Tailor%20madhe%20appointment%20ghyaychi%20aahe.%20Krupaya%20availability%20sangaa." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book Appointment
+      </a>
+      <a class="btn-view" href="#services">View Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="hero-stat-n">9+</span><span class="hero-stat-l">Years</span></div>
+    <div class="hero-stat"><span class="hero-stat-n">100%</span><span class="hero-stat-l">Fitting</span></div>
+    <div class="hero-stat"><span class="hero-stat-n">12h</span><span class="hero-stat-l">Open Daily</span></div>
+    <div class="hero-stat"><span class="hero-stat-n">&#8734;</span><span class="hero-stat-l">Designs</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label">आमच्याबद्दल · About Us</div>
+    <h2 class="sec-title">Crafted With<br><em>Heart &amp; Skill</em></h2>
+    <p class="sec-body">Since 2016, Shabnam Ladies Tailor has been the trusted name for women's stitching in Karanjade, Panvel. Every outfit is stitched with care, precision, and a deep love for fashion — traditional and modern.</p>
+    <div class="marathi-block">
+      <p>"प्रत्येक कपड्यामध्ये आमचे मन आणि कौशल्य असते."</p>
+      <span>Every outfit carries our heart and skill.</span>
+    </div>
+    <div class="about-master">
+      <p class="master-label">Master Ji · मास्टर जी</p>
+      <p class="master-name">Zarina</p>
+      <p class="master-bio">With over 9 years of hands-on experience, Zarina Ji specializes in both traditional and modern ladies stitching — from elegant salwar kameez to contemporary fusion wear. Her eye for detail and perfect measurements make every outfit truly yours.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feat">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+        <div class="feat-title">Perfect Fitting</div>
+        <div class="feat-desc">Guaranteed fit. Alterations included.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93-2.67-1.14-5-4.43-5-7.93V7.18L12 5z"/></svg></div>
+        <div class="feat-title">Latest Designs</div>
+        <div class="feat-desc">Trending styles and modern cuts.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div>
+        <div class="feat-title">Affordable Rates</div>
+        <div class="feat-desc">Premium quality, fair prices.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg></div>
+        <div class="feat-title">Online Booking</div>
+        <div class="feat-desc">Book via WhatsApp in seconds.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-label">सेवा · Services</div>
+    <h2 class="sec-title">What We<br><em>Stitch for You</em></h2>
+    <div class="svc-grid">
+      <div class="svc-card"><div class="svc-num">01</div><div class="svc-name">Salwar Kameez</div><div class="svc-desc">Anarkali, straight cut, Patiala, designer suits — all styles with custom measurements.</div></div>
+      <div class="svc-card"><div class="svc-num">02</div><div class="svc-name">Kurta &amp; Tunic</div><div class="svc-desc">Casual to festive kurtas, A-line tunics, co-ord sets in your choice of neckline &amp; sleeves.</div></div>
+      <div class="svc-card"><div class="svc-num">03</div><div class="svc-name">Blouse Stitching</div><div class="svc-desc">Backless, designer neck, full sleeve, padded, halter — any saree blouse style you want.</div></div>
+      <div class="svc-card"><div class="svc-num">04</div><div class="svc-name">Lehenga &amp; Ghagra</div><div class="svc-desc">Bridal &amp; festive lehengas, ghagra choli, chaniya choli with perfect flare and fitting.</div></div>
+      <div class="svc-card"><div class="svc-num">05</div><div class="svc-name">Western Wear</div><div class="svc-desc">Dresses, tops, palazzos, co-ords, and fusion outfits blending modern and Indian style.</div></div>
+      <div class="svc-card"><div class="svc-num">06</div><div class="svc-name">Alterations</div><div class="svc-desc">Expert alterations — resizing, hemming, adding fabric, zipper replacement and more.</div></div>
+    </div>
+    <div class="svc-banner">
+      <p class="svc-banner-text">Ready to stitch your <span>dream outfit?</span><br>Book in minutes on WhatsApp.</p>
+      <a class="btn-book" href="https://wa.me/917045988411?text=Namaskar!%20Mala%20Shabnam%20Ladies%20Tailor%20madhe%20appointment%20ghyaychi%20aahe." target="_blank" rel="noopener" style="height:52px;padding:0 24px;width:auto;">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="sec-label">अपॉइंटमेंट · Appointment</div>
+    <h2 class="sec-title">Book in<br><em>3 Easy Steps</em></h2>
+    <p class="sec-body">No app, no forms. Just WhatsApp — done in 30 seconds.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-info"><strong>Tap the button below</strong><p>Opens WhatsApp with a ready message — no typing needed.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-info"><strong>Tell us what you need</strong><p>Share which outfit you want stitched and your preferred date and time.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-info"><strong>Visit for measurement</strong><p>Come to our shop in Karanjade. Zarina Ji will handle everything!</p></div>
+      </div>
+    </div>
+    <a class="btn-wa" href="https://wa.me/917045988411?text=Namaskar!%20Mala%20Shabnam%20Ladies%20Tailor%20madhe%20appointment%20ghyaychi%20aahe.%20Krupaya%20availability%20sangaa." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Book Appointment on WhatsApp
+    </a>
+    <p class="booking-note">Open daily · 10:00 AM – 10:00 PM · WhatsApp / Call: 70459 88411</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-label">संपर्क · Contact</div>
+    <h2 class="sec-title">Find Us in<br><em>Karanjade</em></h2>
+    <div class="contact-cards">
+      <div class="cc"><div class="cc-label">Address · पत्ता</div><div class="cc-val">Sarvoday Angan,<br>Sector 4, Karanjade,<br>Panvel, Navi Mumbai</div><div class="cc-sub">Near Tata Power</div></div>
+      <div class="cc"><div class="cc-label">Phone · फोन</div><div class="cc-val">70459 88411</div><div class="cc-sub">WhatsApp &amp; Call both available</div></div>
+      <div class="cc"><div class="cc-label">Timing · वेळ</div><div class="cc-val">10:00 AM – 10:00 PM</div><div class="cc-sub">Open 7 days a week · सातही दिवस उघडे</div></div>
+      <div class="cc"><div class="cc-label">Master Ji · मास्टर जी</div><div class="cc-val">Zarina</div><div class="cc-sub">9+ years experience · All ladies stitching</div></div>
+    </div>
+    <a class="map-btn" href="https://maps.google.com/?q=Sarvoday+Angan+Sector+4+Karanjade+Panvel" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Open in Google Maps · दिशा मिळवा
+    </a>
+  </div>
+</section>
+
+<!-- TAGLINES -->
+<section id="taglines">
+  <div class="wrap">
+    <div class="sec-label">Taglines</div>
+    <h2 class="sec-title">5 Brand<br><em>Tagline Options</em></h2>
+    <div class="tlist">
+      <div class="titem">"Aapki Pehchan, Hamari Silai."<span>Your identity, our stitching — emotional &amp; identity-based</span></div>
+      <div class="titem">"Har Outfit Mein, Aap Khaas Dikhein."<span>Look special in every outfit — confidence-focused</span></div>
+      <div class="titem">"Tradition Meets Style — Stitched Just for You."<span>Great for Instagram &amp; social media use</span></div>
+      <div class="titem">"Fit Perfect. Look Perfect. Feel Perfect."<span>Simple &amp; punchy — ideal for signboard or banner</span></div>
+      <div class="titem">"आपल्या स्वप्नातील पोशाख, आमच्या कुशल हातांनी."<span>Your dream outfit, by our skilled hands — Marathi local identity</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETING -->
+<section id="marketing">
+  <div class="wrap">
+    <div class="sec-label">Marketing · प्रचार</div>
+    <h2 class="sec-title">Local Marketing<br><em>Ideas for Panvel</em></h2>
+    <div class="mkt-grid">
+      <div class="mkt-card">
+        <div class="mkt-head">WhatsApp &amp; Social Media</div>
+        <ul>
+          <li>Create a WhatsApp Business profile with shop hours, photos, and catalogue</li>
+          <li>Post "before &amp; after" outfit photos on Instagram with #PanvelFashion</li>
+          <li>Share short Reels of your stitching process — free reach, high views</li>
+          <li>Ask happy customers to post a WhatsApp status tag or Google review</li>
+        </ul>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-head">Word of Mouth</div>
+        <ul>
+          <li>Give a priority slot to customers who refer a new customer</li>
+          <li>Distribute visiting cards in housing societies near Sarvoday Angan</li>
+          <li>Partner with nearby fabric shops — they refer, you stitch</li>
+          <li>Get recommended in local Facebook &amp; WhatsApp groups</li>
+        </ul>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-head">Festivals &amp; Seasons</div>
+        <ul>
+          <li>Promote "Diwali Ready" packages 3–4 weeks before the festival</li>
+          <li>Target wedding season (Nov–Feb) with bridal blouse &amp; lehenga packages</li>
+          <li>Eid, Navratri, and school function seasons — perfect for promotions</li>
+          <li>Share a "Festive Lookbook" on WhatsApp Status every season</li>
+        </ul>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-head">Google &amp; Online</div>
+        <ul>
+          <li>Register on Google Business Profile (free) — Panvel locals find you on Maps</li>
+          <li>Share this website link on Facebook, Instagram bio, and WhatsApp groups</li>
+          <li>Encourage customers to leave a Google Review — boosts search ranking</li>
+          <li>List your shop on Justdial and Sulekha for more local discovery</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-name">Shabnam Ladies Tailor</div>
+  <div class="foot-sub">Karanjade · Panvel · Est. 2016</div>
+  <div class="foot-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#booking">Book</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="foot-copy">© 2025 Shabnam Ladies Tailor · All Rights Reserved<br>Near Tata Power, Sarvoday Angan, Sector 4, Karanjade, Panvel</div>
+</footer>
+
+<script>
+  var btn = document.getElementById('hamBtn');
+  var ov  = document.getElementById('navOverlay');
+  btn.addEventListener('click', function() {
+    btn.classList.toggle('open');
+    ov.classList.toggle('open');
+    document.body.style.overflow = ov.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.nav-lnk').forEach(function(l) {
+    l.addEventListener('click', function() {
+      btn.classList.remove('open');
+      ov.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+</body>
+</html>
